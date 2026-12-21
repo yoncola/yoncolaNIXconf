@@ -13,7 +13,7 @@
 
 ```bash
 # 1. Клонируем репозиторий во временную директорию (Clone repo in temporary directory)
-git clone https://github.com/yoncola/MyNIXOSConfiguration.git /tmp/nixos
+git clone https://github.com/yoncola/yoncolaNIXconf.git /tmp/nixos
 
 # 2. Переносим конфигурационные файлы в системную директорию NixOS (Move config files in system directory)
 sudo mv /tmp/nixos/*.nix /etc/nixos/
