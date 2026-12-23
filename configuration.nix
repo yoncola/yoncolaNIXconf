@@ -17,12 +17,15 @@
     };
   };
 
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.blacklistedKernelModules = [ "nouveau" ];
+  hardware.i2c.enable = true;
   boot.kernelParams = [
     "nvidia-drm.modeset=1"
     "nvidia-drm.fbdev=1"
   ];
+  networking.firewall.allowedTCPPorts = [ 3000 ];
   boot.tmp.useTmpfs = true;
   systemd.coredump.enable = false;
 
@@ -164,6 +167,20 @@
     noto-fonts-color-emoji
   ];
 
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc
+    openssl
+    wayland
+    libxkbcommon
+    libGL
+    vulkan-loader
+    xorg.libX11
+    xorg.libXcursor
+    xorg.libXrandr
+    xorg.libXi
+  ];
+
   environment.systemPackages = with pkgs; [
     git
     curl
@@ -192,6 +209,19 @@
     adwaita-icon-theme
     gnome-themes-extra
     hicolor-icon-theme
+    python3
+    rustup
+    gcc
+    pkg-config
+    unzip
+    imv
+    mpv
+    gimp
+    obs-studio
+    brightnessctl
+    ddcutil
+    playerctl
+   # ayugram-desktop
     (sddm-astronaut.override {
       embeddedTheme = "purple_leaves";
     })
@@ -201,6 +231,13 @@
     '')
     # inputs.freesmlauncher.packages.${pkgs.system}.freesmlauncher
   ];
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+  services.blueman.enable = true;
+
 
   environment.pathsToLink = [ "/share/icons" ];
 
@@ -215,7 +252,7 @@
   users.users.yoncola = {                                            # Set your username
     isNormalUser = true;
     description = "yoncola";                                         # Set your username
-    extraGroups = [ "networkmanager" "wheel" "audio" "video" ];
+    extraGroups = [ "networkmanager" "wheel" "audio" "video" "i2c" ];
     shell = pkgs.fish;
   };
 
@@ -234,6 +271,8 @@
 #       librewolf = {
 #         executable = "${lib.getBin pkgs.librewolf}/bin/librewolf";
 #         profile = "${pkgs.firejail}/etc/firejail/librewolf.profile";
+#         --noblacklist=${HOME}/tmp
+#         --whitelist=${HOME}/tmp
 #       };
 #
 #       freesmlauncher = {
