@@ -182,6 +182,7 @@
   ];
 
   environment.systemPackages = with pkgs; [
+    fuzzel
     git
     curl
     jq
