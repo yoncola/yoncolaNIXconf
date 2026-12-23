@@ -33,7 +33,7 @@ in
 
   programs.caelestia = {
     enable = true;
-    systemd.enable = false;
+    systemd.enable = true;
     cli.enable = true;
   };
 
